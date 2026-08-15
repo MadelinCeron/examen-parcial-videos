@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VideoCampus | Catálogo educativo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand">🎓 VideoCampus</a>
+    <div class="session-area">
+      <span id="sessionText" class="session-text">Modo visitante</span>
+      <button id="logoutBtn" class="btn btn-danger hidden" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Desarrollo y Diseño Web</p>
+        <h1>Catálogo de videos educativos</h1>
+        <p>Explora el contenido, filtra por categoría y reproduce videos. Inicia sesión para dar Me gusta y comentar.</p>
+      </div>
+    </section>
+
+    <section id="authSection" class="auth-grid">
+      <article class="panel">
+        <h2>Registro de estudiante</h2>
+        <form id="registerForm" novalidate>
+          <label>Carné</label>
+          <input id="regCarne" placeholder="1890-20-11489" required />
+
+          <label>Nombre</label>
+          <input id="regNombre" placeholder="JUAN PEREZ" required />
+
+          <label>Correo</label>
+          <input id="regCorreo" type="email" placeholder="usuario@dominio.com" required />
+
+          <label>PIN numérico</label>
+          <input id="regPassword" type="password" inputmode="numeric" placeholder="1234" required />
+
+          <button class="btn btn-primary" type="submit">Registrarme</button>
+          <p id="registerMsg" class="form-msg" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Inicio de sesión</h2>
+        <form id="loginForm" novalidate>
+          <label>Carné o correo</label>
+          <input id="loginUsuario" placeholder="1890-20-11489" required />
+
+          <label>PIN</label>
+          <input id="loginPassword" type="password" inputmode="numeric" placeholder="1234" required />
+
+          <button class="btn btn-dark" type="submit">Ingresar</button>
+          <p id="loginMsg" class="form-msg" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+
+    <section class="catalog-header">
+      <div>
+        <p class="eyebrow">Catálogo</p>
+        <h2>Videos disponibles</h2>
+      </div>
+      <div class="filters">
+        <select id="categorySelect" aria-label="Filtrar por categoría">
+          <option value="">Todas las categorías</option>
+        </select>
+        <input id="searchInput" type="search" placeholder="Buscar por título..." />
+      </div>
+    </section>
+
+    <p id="catalogMsg" class="catalog-msg">Cargando videos...</p>
+    <section id="videoGrid" class="video-grid"></section>
+  </main>
+
+  <div id="videoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="close-btn" type="button" aria-label="Cerrar">×</button>
+
+      <div id="playerBox" class="player-box"></div>
+
+      <div class="modal-content">
+        <span id="modalCategory" class="badge"></span>
+        <h2 id="modalTitle">Video</h2>
+        <p id="modalDescription"></p>
+        <p id="modalMeta" class="muted"></p>
+
+        <div class="interaction-row">
+          <button id="likeBtn" class="btn btn-like" type="button">♡ Me gusta <span id="likeCount"></span></button>
+          <span id="accessHint" class="muted"></span>
+        </div>
+
+        <section class="comments-section">
+          <h3>Comentarios</h3>
+          <form id="commentForm" class="comment-form">
+            <textarea id="commentText" rows="3" placeholder="Escribe un comentario..."></textarea>
+            <button class="btn btn-primary" type="submit">Publicar comentario</button>
+          </form>
+          <p id="commentMsg" class="form-msg" aria-live="polite"></p>
+          <div id="commentsList" class="comments-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
